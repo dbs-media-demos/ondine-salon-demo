@@ -25,6 +25,7 @@ import { services } from "@/content/services";
 import { site } from "@/lib/site";
 import { PreviewMap } from "@/components/preview/PreviewMap";
 import { SnipRule } from "@/components/home/SnipRule";
+import { DeskSnip } from "@/components/home/DeskSnip";
 import { formatRsd, minPrice, priceItemById } from "@/content/prices";
 import { shades } from "@/content/shades";
 import { team } from "@/content/team";
@@ -346,6 +347,7 @@ export function HomeView({ locale, biz, hero = "3d" }: { locale: Locale; biz?: B
       {/* Services index */}
       <section className="theme-cream py-24 md:py-36 phone:order-6 phone:py-12" aria-labelledby="services-title">
         <div className="wrap">
+          <DeskSnip className="-mt-6 mb-14" />
           <div className="mb-14 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end phone:mb-5 phone:flex-col phone:items-start phone:gap-3">
             <div>
               <p className="t-eyebrow mb-6 text-wine phone:mb-2">{c.servicesEyebrow}</p>
@@ -394,6 +396,7 @@ export function HomeView({ locale, biz, hero = "3d" }: { locale: Locale; biz?: B
         {/* Prices preview */}
         <section className="theme-cream py-24 md:py-36 phone:order-2 phone:pb-9 phone:pt-5" aria-labelledby="prices-title">
           <div className="wrap grid gap-14 lg:grid-cols-[0.8fr_1.2fr] phone:block">
+            <DeskSnip className="-mb-4 -mt-6 lg:col-span-2" />
             <div className="lg:sticky lg:top-28 lg:self-start phone:static">
               <SnipRule />
               <p className="t-eyebrow mb-6 text-wine phone:mb-2">{c.pricesEyebrow}</p>
