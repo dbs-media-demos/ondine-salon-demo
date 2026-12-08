@@ -9,6 +9,7 @@ const cols: { key: ImgKey; alt: { sr: string; en: string } }[][] = [
   [
     { key: "look-honey-dark", alt: { sr: "Medeni pramenovi", en: "Honey highlights" } },
     { key: "nails-pastel", alt: { sr: "Pastelni nokti", en: "Pastel nails" } },
+    { key: "colour-copper-lob", alt: { sr: "Bakarni lob", en: "Copper lob" } },
   ],
   [
     { key: "interior-arch", alt: { sr: "Lučno ogledalo u salonu", en: "Arched mirror in the salon" } },
@@ -18,6 +19,7 @@ const cols: { key: ImgKey; alt: { sr: string; en: string } }[][] = [
   [
     { key: "cut-red-bob", alt: { sr: "Crveni bob", en: "Red bob" } },
     { key: "product-trio", alt: { sr: "Preparati za negu", en: "Care products" } },
+    { key: "style-finger-waves", alt: { sr: "Talasi prstima", en: "Finger waves" } },
   ],
   [
     { key: "style-auburn-waves", alt: { sr: "Kestenjasti talasi", en: "Auburn waves" } },
@@ -26,7 +28,7 @@ const cols: { key: ImgKey; alt: { sr: string; en: string } }[][] = [
   ],
 ];
 
-/** Instagram-style grid: four columns drifting at different speeds (phones: one swipe rail). */
+/** Instagram-style grid: four columns of three, drifting at different speeds, so no column runs short (phones: one swipe rail). */
 export function InstaGrid({ locale, className }: { locale: Locale; className?: string }) {
   return (
     <section className={clsx("theme-cream overflow-hidden py-24 md:py-36 phone:py-12", className)} aria-labelledby="insta-title">
