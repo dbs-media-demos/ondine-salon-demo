@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import clsx from "clsx";
-import { PHONE_QUERY } from "@/lib/motion";
-import { canRun3D, fallBack, frameWatch, hasGpu, inTurn, onFallBack, stillsOnly, whenIdle } from "@/components/fx/live3d";
+import { mayRun3D, PHONE_QUERY } from "@/lib/motion";
 import type { ShadeCard as Scene } from "@/components/fx/hair/shadeScene";
 
 export type ShadeView = {
@@ -56,80 +55,17 @@ export function ShadeCard(p: {
   useEffect(() => {
     const el = stage.current;
     const cv = canvas.current;
-    if (p.live3d === false || !el || !cv || !canRun3D()) return;
-    const abort = new AbortController();
-    const cancelled = () => abort.signal.aborted;
-    const off: (() => void)[] = [];
-    let sc: Scene | undefined;
-    let gone = 0;
-
-    // The canvas fades back to the still (CSS, 0.7 s), then the renderer is freed
-    const giveUp = () => {
-      if (!sc || cancelled()) return;
-      const dead = sc;
-      dead.stop();
-      off.forEach((f) => f());
-      off.length = 0;
-      scene.current = null;
-      setLive(false);
-      gone = window.setTimeout(() => {
-        dead.dispose();
-        if (sc === dead) sc = undefined;
-      }, 800);
-    };
-
-    void inTurn(async () => {
-      if (!(await whenIdle(abort.signal)) || stillsOnly() || !hasGpu()) return;
-      performance.mark("3d:shades:start");
-      try {
-        const { createShades } = await import("@/components/fx/hair/shadeScene");
-        if (cancelled()) return;
-        const watch = frameWatch((ok) => {
-          performance.mark(`3d:shades:${ok ? "smooth" : "slow"}`);
-          if (!ok) fallBack("shades");
-        });
-        sc = await createShades(cv, { shades: p.shades.map((x) => ({ root: x.root, tip: x.tip })), watch });
-        if (cancelled()) return sc.dispose();
-      } catch {
-        return; // no WebGL, or no real graphics chip: the still stays
-      }
-      const live = sc;
-      scene.current = live;
-      live.select(START);
-      off.push(onFallBack(giveUp));
-      // Drawn once already: the canvas fades in now, wherever the card is, and runs once it's on screen
-      performance.mark("3d:shades:live");
-      setLive(true);
-
-      let onScreen = false;
-      const sync = () => live.setVisible(onScreen && document.visibilityState === "visible");
-      const io = new IntersectionObserver(([e]) => {
-        onScreen = e.isIntersecting;
-        sync();
-      });
-      io.observe(el);
-      const ro = new ResizeObserver(() => live.resize());
-      ro.observe(cv);
-      let lastY = window.scrollY;
-      const onScroll = () => {
-        live.stir(window.scrollY - lastY);
-        lastY = window.scrollY;
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      document.addEventListener("visibilitychange", sync);
-      off.push(() => {
-        io.disconnect();
-        ro.disconnect();
-        window.removeEventListener("scroll", onScroll);
-        document.removeEventListener("visibilitychange", sync);
-      });
+    if (p.live3d === false || !el || !cv || !mayRun3D()) return;
+    let stop: (() => void) | undefined;
+    let dead = false;
+    const tresses = p.shades.map((x) => ({ root: x.root, tip: x.tip }));
+    void import("./shadeFx").then((m) => {
+      if (dead) return;
+      stop = m.startShades3D(el, cv, tresses, START, (sc) => (scene.current = sc), setLive);
     });
-
     return () => {
-      abort.abort();
-      window.clearTimeout(gone);
-      off.forEach((f) => f());
-      sc?.dispose();
+      dead = true;
+      stop?.();
       scene.current = null;
     };
     // Mounted once

@@ -8,8 +8,7 @@ import { MASTHEAD } from "@/components/brand/hero-paths";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { OpenBadge } from "@/components/ui/OpenBadge";
 import { Stars } from "@/components/ui/Stars";
-import { useHeroHair } from "@/components/home/useHeroHair";
-import { useHeroLock } from "@/components/home/useHeroLock";
+import { useHeroFx } from "@/components/home/useHeroFx";
 import type { HeroState } from "@/components/fx/hair/heroScene";
 import type { Locale } from "@/lib/i18n";
 
@@ -73,8 +72,9 @@ export function HeroMasthead(p: Props) {
   const front = useRef<HTMLCanvasElement>(null);
   const state = useRef<HeroState>({ zoom: 1, progress: 0 });
   const flat = p.fx === "2d";
-  const live = useHeroHair({ root, back, front, state, origin: dOrigin, named: !!p.name, enabled: !flat });
-  const lockOn = useHeroLock({ enabled: flat, root, front, shadow: back, state });
+  const fxOn = useHeroFx({ kind: flat ? "2d" : "3d", root, back, front, state, origin: dOrigin, named: !!p.name });
+  const live = !flat && fxOn;
+  const lockOn = flat && fxOn;
 
   useDesktopMotion(
     ({ gsap }) => {

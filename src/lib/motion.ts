@@ -47,3 +47,12 @@ export function useDesktopMotion(setup: (m: Motion) => void | (() => void), scop
     // Runs once per mount, like useGSAP without dependencies.
   }, []);
 }
+
+/** Live 3D only on a big screen with a mouse (the same query as fx/live3d.ts, kept here so phones never load that file). */
+export const DESK_3D_QUERY = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
+
+/** The cheap part of the 3D check, made before any 3D code is fetched: big screen + mouse, no reduced motion, no Save-Data. */
+export function mayRun3D() {
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  return window.matchMedia(DESK_3D_QUERY).matches && !prefersReducedMotion() && !conn?.saveData;
+}
