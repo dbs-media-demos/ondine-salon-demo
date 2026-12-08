@@ -8,6 +8,8 @@ export type Look = {
   technique: Localized<string>;
   stylist: string;
   service: string;
+  /** The shade card's shade this look is closest to (src/content/shades.ts): the rail's strands take its colour. */
+  shade: string;
   alt: Localized<string>;
 };
 
@@ -15,6 +17,7 @@ export type Look = {
 export const looks: Look[] = [
   {
     id: "zlatni-sat",
+    shade: "zlatni-sat",
     image: "look-golden-waves",
     title: { sr: "Zlatni sat", en: "Golden hour" },
     technique: { sr: "Balayage, toner med", en: "Balayage, honey toner" },
@@ -24,6 +27,7 @@ export const looks: Look[] = [
   },
   {
     id: "bakar",
+    shade: "bakar",
     image: "look-copper-bob",
     title: { sr: "Bakar", en: "Copper" },
     technique: { sr: "Bob do brade, bakarni gloss", en: "Chin bob, copper gloss" },
@@ -33,6 +37,7 @@ export const looks: Look[] = [
   },
   {
     id: "noc",
+    shade: "ponoc",
     image: "look-dark-curls",
     title: { sr: "Ponoć", en: "Midnight" },
     technique: { sr: "Holivudski talasi, sjaj", en: "Hollywood waves, gloss" },
@@ -42,6 +47,7 @@ export const looks: Look[] = [
   },
   {
     id: "pesak",
+    shade: "pesak",
     image: "look-blonde-bob",
     title: { sr: "Pesak", en: "Sand" },
     technique: { sr: "Lob sa šiškama, peščana plava", en: "Lob with a fringe, sand blonde" },
@@ -51,6 +57,7 @@ export const looks: Look[] = [
   },
   {
     id: "med",
+    shade: "med",
     image: "look-honey-dark",
     title: { sr: "Med", en: "Honey" },
     technique: { sr: "Babylights na tamnoj bazi", en: "Babylights on a dark base" },
@@ -60,6 +67,7 @@ export const looks: Look[] = [
   },
   {
     id: "narandza",
+    shade: "ponoc",
     image: "look-orange-bob",
     title: { sr: "Leto u gradu", en: "City summer" },
     technique: { sr: "Kratki bob, prirodna tekstura", en: "Short bob, natural texture" },
@@ -69,6 +77,7 @@ export const looks: Look[] = [
   },
   {
     id: "biser",
+    shade: "pesak",
     image: "look-bridal-pearls",
     title: { sr: "Biser", en: "Pearl" },
     technique: { sr: "Venčana punđa, ukrasi", en: "Bridal updo, ornaments" },
@@ -78,6 +87,7 @@ export const looks: Look[] = [
   },
   {
     id: "bronza",
+    shade: "bronza",
     image: "look-bronze-portrait",
     title: { sr: "Bronza", en: "Bronze" },
     technique: { sr: "Bond tretman, gloss", en: "Bond treatment, gloss" },
@@ -87,6 +97,7 @@ export const looks: Look[] = [
   },
   {
     id: "vetar",
+    shade: "bakar",
     image: "look-red-wind",
     title: { sr: "Košava", en: "Košava" },
     technique: { sr: "Crvena bakarna boja, slojevi", en: "Red copper colour, layers" },
@@ -96,6 +107,7 @@ export const looks: Look[] = [
   },
   {
     id: "vino",
+    shade: "bakar",
     image: "look-red-fringe",
     title: { sr: "Vino", en: "Wine" },
     technique: { sr: "Bob sa ravnim šiškama, crvena", en: "Blunt-fringe bob, red" },
@@ -105,6 +117,7 @@ export const looks: Look[] = [
   },
   {
     id: "svila",
+    shade: "pesak",
     image: "look-blonde-motion",
     title: { sr: "Svila", en: "Silk" },
     technique: { sr: "Feniranje, platinasta plava", en: "Blow-out, platinum blonde" },
@@ -114,6 +127,7 @@ export const looks: Look[] = [
   },
   {
     id: "rdja",
+    shade: "bronza",
     image: "look-rust-smile",
     title: { sr: "Nedelja", en: "Sunday" },
     technique: { sr: "Duži slojevi, mekan volumen", en: "Long layers, soft volume" },

@@ -3,6 +3,7 @@ import { bookingHref, serviceHref } from "./routes";
 import { img } from "@/content/images";
 import { team, type Stylist } from "@/content/team";
 import { looks } from "@/content/looks";
+import { shades } from "@/content/shades";
 import { serviceById, services } from "@/content/services";
 import { formatRsd } from "@/content/prices";
 import { getDictionary } from "@/i18n/dictionary";
@@ -39,6 +40,7 @@ export function railLooks(locale: Locale): RailLook[] {
     image: img[l.image].src,
     alt: l.alt[locale],
     href: serviceHref(locale, serviceById(l.service).slug),
+    shade: (({ name, root, tip }) => ({ name: name[locale], root, tip }))(shades.find((x) => x.id === l.shade) ?? shades[2]),
   }));
 }
 

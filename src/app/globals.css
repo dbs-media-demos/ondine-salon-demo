@@ -843,3 +843,45 @@ html[data-loading] .anim-img {
     animation-delay: 0s !important;
   }
 }
+
+/* ── Lookbook rail: the lock of strands takes the shade of the look in view ── */
+.lk-ribbon .lk-stop-root {
+  stop-color: color-mix(in oklab, var(--lk-root) 70%, var(--lk-tip));
+  transition: stop-color 0.9s var(--ease-out-expo);
+}
+.lk-ribbon .lk-stop-tip {
+  stop-color: var(--lk-tip);
+  transition: stop-color 0.9s var(--ease-out-expo);
+}
+.lk-ribbon .lk-stop-hi {
+  stop-color: color-mix(in oklab, var(--lk-tip) 55%, var(--cream));
+  transition: stop-color 0.9s var(--ease-out-expo);
+}
+.lk-ribbon svg {
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.35));
+}
+[data-active] .lk-swatch {
+  color: var(--champagne);
+  transition: color 0.5s;
+}
+[data-active] .lk-dot {
+  animation: lk-pulse 1.1s var(--ease-out-expo) 1;
+}
+@keyframes lk-pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--champagne) 70%, transparent);
+  }
+  35% {
+    transform: scale(1.7);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-active] .lk-dot {
+    animation: none;
+  }
+}
