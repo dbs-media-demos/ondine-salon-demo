@@ -7,6 +7,7 @@ import { getDictionary } from "@/i18n/dictionary";
 import type { Locale } from "@/lib/i18n";
 import { enPreview } from "@/i18n/en-preview";
 import { srPreview } from "@/i18n/sr-preview";
+import { shades } from "@/content/shades";
 
 export function ReviewCard({ r, locale, className, area }: { r: Review; locale: Locale; className?: string; area?: string }) {
   const d = getDictionary(locale);
@@ -14,13 +15,23 @@ export function ReviewCard({ r, locale, className, area }: { r: Review; locale: 
   // `area` set (even "") = a preview's card
   const preview = area !== undefined;
   const text = preview ? ((locale === "sr" ? srPreview : enPreview)[r.text[locale]] ?? r.text[locale]) : r.text[locale];
+  const shade = shades.find((x) => x.id === r.shade);
   const date = new Intl.DateTimeFormat(locale === "sr" ? "sr-Latn-RS" : "en-GB", { month: "long", year: "numeric" }).format(new Date(r.date));
   return (
     <figure className={clsx("flex flex-col justify-between gap-8 bg-surface p-7 md:p-8 phone:gap-3 phone:p-4", className)}>
       <div>
         <div className="flex items-center justify-between gap-4">
           <Stars value={r.rating} className="text-wine" label={`${r.rating} / 5`} />
-          <span className="text-[0.78rem] text-muted">{date}</span>
+          <span className="flex items-center gap-3 text-[0.78rem] text-muted">
+            {/* The reviewer's shade, as on the shade card */}
+            {shade && (
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden className="h-2.5 w-2.5 rounded-full ring-1 ring-black/10" style={{ background: `linear-gradient(160deg, ${shade.root}, ${shade.tip})` }} />
+                {shade.name[locale]}
+              </span>
+            )}
+            {date}
+          </span>
         </div>
         <blockquote className="mt-5 font-serif text-[1.3rem] leading-snug phone:mt-2 phone:text-[1.02rem] phone:leading-[1.36]" lang={locale === "sr" ? "sr-Latn" : "en"}>
           “{text}”

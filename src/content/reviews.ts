@@ -8,6 +8,8 @@ export type Review = {
   date: string;
   service: string;
   stylist: string;
+  /** The reviewer's hair shade, from the shade card (src/content/shades.ts): a small dot on the card. */
+  shade: string;
   /** Language the review was written in. */
   lang: "sr" | "en";
   text: Localized<string>;
@@ -17,6 +19,7 @@ export type Review = {
 export const reviews: Review[] = [
   {
     id: "r1",
+    shade: "zlatni-sat",
     name: "Milica S.",
     area: "Dorćol",
     rating: 5,
@@ -31,6 +34,7 @@ export const reviews: Review[] = [
   },
   {
     id: "r2",
+    shade: "bronza",
     name: "Hannah W.",
     area: "Savamala",
     rating: 5,
@@ -45,6 +49,7 @@ export const reviews: Review[] = [
   },
   {
     id: "r3",
+    shade: "ponoc",
     name: "Nikola P.",
     area: "Vračar",
     rating: 5,
@@ -59,6 +64,7 @@ export const reviews: Review[] = [
   },
   {
     id: "r4",
+    shade: "med",
     name: "Jelena M.",
     area: "Senjak",
     rating: 5,
@@ -73,6 +79,7 @@ export const reviews: Review[] = [
   },
   {
     id: "r5",
+    shade: "bakar",
     name: "Ana K.",
     area: "Stari grad",
     rating: 5,
@@ -87,6 +94,7 @@ export const reviews: Review[] = [
   },
   {
     id: "r6",
+    shade: "pesak",
     name: "Sofia R.",
     area: "Dorćol",
     rating: 5,
@@ -101,6 +109,7 @@ export const reviews: Review[] = [
   },
   {
     id: "r7",
+    shade: "bronza",
     name: "Tamara D.",
     area: "Novi Beograd",
     rating: 5,
@@ -115,6 +124,7 @@ export const reviews: Review[] = [
   },
   {
     id: "r8",
+    shade: "ponoc",
     name: "Marko J.",
     area: "Zemun",
     rating: 5,
@@ -129,6 +139,7 @@ export const reviews: Review[] = [
   },
   {
     id: "r9",
+    shade: "bakar",
     name: "Ivana T.",
     area: "Vračar",
     rating: 5,
@@ -143,6 +154,7 @@ export const reviews: Review[] = [
   },
   {
     id: "r10",
+    shade: "zlatni-sat",
     name: "Claire B.",
     area: "Kosančićev venac",
     rating: 5,
@@ -157,6 +169,7 @@ export const reviews: Review[] = [
   },
   {
     id: "r11",
+    shade: "med",
     name: "Dragana L.",
     area: "Dorćol",
     rating: 4,
@@ -171,6 +184,7 @@ export const reviews: Review[] = [
   },
   {
     id: "r12",
+    shade: "pesak",
     name: "Katarina V.",
     area: "Stari grad",
     rating: 5,

@@ -12,7 +12,10 @@ import { pageHref } from "@/lib/routes";
 import { site } from "@/lib/site";
 import type { Biz } from "@/lib/biz-core";
 
-/** Google-style rating summary + two counter-moving marquees of review cards (phones: full cards in a stack, the rest in a swipe rail). */
+/**
+ * Google-style rating summary + one slow marquee of every review, each card once, so no review can show twice
+ * on one screen even at 2560 px (phones: full cards in a stack, the rest in a swipe rail).
+ */
 export function ReviewsSection({ locale, biz, className }: { locale: Locale; biz?: Biz; className?: string }) {
   const rating = biz ? biz.rating : site.rating;
   const d = getDictionary(locale);
@@ -21,8 +24,6 @@ export function ReviewsSection({ locale, biz, className }: { locale: Locale; biz
   // A preview's reviewers come from the towns it serves (its own town only, when the CRM has none)
   const towns = biz ? (biz.areas.length ? biz.areas : [biz.area]) : [];
   const areaOf = (id: string) => (biz ? towns[Math.max(0, list.findIndex((r) => r.id === id)) % towns.length] : undefined);
-  const a = list.slice(0, 6);
-  const b = list.slice(6);
   return (
     <section className={clsx("theme-blush overflow-hidden py-24 md:py-36 phone:py-10", className)} aria-labelledby="reviews-title">
       <div className="wrap grid gap-10 md:grid-cols-[1fr_auto] md:items-end phone:block">
@@ -73,15 +74,10 @@ export function ReviewsSection({ locale, biz, className }: { locale: Locale; biz
         </Link>
       </div>
 
-      <div className="mt-16 space-y-4 md:mt-24 phone:hidden">
-        <Marquee duration={70}>
-          {a.map((r) => (
-            <ReviewCard key={r.id} r={r} locale={locale} area={areaOf(r.id)} className="mr-4 w-[82vw] max-w-[26rem] shrink-0 self-stretch" />
-          ))}
-        </Marquee>
-        <Marquee duration={80} reverse>
-          {b.map((r) => (
-            <ReviewCard key={r.id} r={r} locale={locale} area={areaOf(r.id)} className="mr-4 w-[82vw] max-w-[26rem] shrink-0 self-stretch" />
+      <div className="mt-16 md:mt-24 phone:hidden">
+        <Marquee duration={list.length * 11}>
+          {list.map((r) => (
+            <ReviewCard key={r.id} r={r} locale={locale} area={areaOf(r.id)} className="mr-5 w-[82vw] max-w-[27rem] shrink-0 self-stretch shadow-[0_1px_0_rgb(15_11_12/0.04),0_18px_40px_-28px_rgb(15_11_12/0.35)]" />
           ))}
         </Marquee>
       </div>

@@ -447,8 +447,9 @@ export function HomeView({ locale, biz, hero = "3d" }: { locale: Locale; biz?: B
                 {c.teamAll}
               </Button>
             </div>
-            <Reveal stagger={0.1} className="no-scrollbar grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-5 phone:-mx-[var(--gutter)] phone:flex phone:snap-x phone:snap-mandatory phone:scroll-pl-[var(--gutter)] phone:items-start phone:gap-x-3 phone:overflow-x-auto phone:px-[var(--gutter)]">
-              {stylistCards(locale).map((s, i) => (
+            <Reveal stagger={0.1} className="no-scrollbar grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-4 phone:-mx-[var(--gutter)] phone:flex phone:snap-x phone:snap-mandatory phone:scroll-pl-[var(--gutter)] phone:items-start phone:gap-x-3 phone:overflow-x-auto phone:px-[var(--gutter)]">
+              {/* Four on the homepage, so each name has room on one line; the team page has everyone */}
+              {stylistCards(locale).slice(0, 4).map((s, i) => (
                 <StylistCard key={s.id} s={s} index={i} tapHint={c.teamHint} />
               ))}
             </Reveal>
