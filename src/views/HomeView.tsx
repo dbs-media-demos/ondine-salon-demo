@@ -26,6 +26,7 @@ import { site } from "@/lib/site";
 import { PreviewMap } from "@/components/preview/PreviewMap";
 import { SnipRule } from "@/components/home/SnipRule";
 import { DeskSnip } from "@/components/home/DeskSnip";
+import { ManifestoStrands } from "@/components/home/ManifestoStrands";
 import { formatRsd, minPrice, priceItemById } from "@/content/prices";
 import { shades } from "@/content/shades";
 import { team } from "@/content/team";
@@ -307,7 +308,9 @@ export function HomeView({ locale, biz, hero = "3d" }: { locale: Locale; biz?: B
             </div>
           </Parallax>
           <p className="t-eyebrow mb-10 text-wine phone:mb-3">{c.manifestoEyebrow}</p>
-          <ScrubWords text={c.manifesto} className="max-w-[22ch] font-serif text-[clamp(2rem,4.6vw,4.9rem)] leading-[1.04] tracking-[-0.02em] md:ml-[12%] phone:ml-0 phone:max-w-[34rem] phone:text-[1.5rem] phone:leading-[1.2] phone:tracking-[-0.01em]" />
+          <ManifestoStrands>
+            <ScrubWords text={c.manifesto} className="max-w-[22ch] font-serif text-[clamp(2rem,4.6vw,4.9rem)] leading-[1.04] tracking-[-0.02em] md:ml-[12%] phone:ml-0 phone:max-w-[34rem] phone:text-[1.5rem] phone:leading-[1.2] phone:tracking-[-0.01em]" />
+          </ManifestoStrands>
           <p className="t-eyebrow mt-4 hidden text-muted phone:block">{c.afterSub}</p>
           {/* The same two photos desktop floats beside the text */}
           <div className="mt-6 hidden grid-cols-[1.25fr_1fr] gap-3 phone:grid">

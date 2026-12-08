@@ -3,35 +3,33 @@
 import { useRef } from "react";
 import { prefersReducedMotion, useDesktopMotion } from "@/lib/motion";
 
-/** Number that counts up when scrolled into view. The final value is in the HTML. */
+/**
+ * A number that is always its real value: it never counts up from 0, so a half-way "292" or "3.6★" can
+ * never show. On desktop, as it scrolls into view, its digits settle into place one after another
+ * (a small lift and brighten), like a price ticking over. The value is in the HTML.
+ */
 export function CountUp({ value, decimals = 0, className, locale = "sr" }: { value: number; decimals?: number; className?: string; locale?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const fmt = (n: number) =>
-    new Intl.NumberFormat(locale === "sr" ? "sr-Latn-RS" : "en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(n);
+  const text = new Intl.NumberFormat(locale === "sr" ? "sr-Latn-RS" : "en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
 
-  useDesktopMotion(({ gsap, ScrollTrigger }) => {
+  useDesktopMotion(({ gsap }) => {
     const el = ref.current;
     if (!el || prefersReducedMotion()) return;
-    const obj = { n: 0 };
-    ScrollTrigger.create({
-      trigger: el,
-      start: "top 90%",
-      once: true,
-      onEnter: () =>
-        gsap.to(obj, {
-          n: value,
-          duration: 2,
-          ease: "expo.out",
-          onUpdate: () => {
-            el.textContent = fmt(obj.n);
-          },
-        }),
-    });
+    const chars = el.querySelectorAll<HTMLElement>("[data-ch]");
+    gsap.fromTo(
+      chars,
+      { yPercent: 28, opacity: 0.45 },
+      { yPercent: 0, opacity: 1, duration: 0.9, ease: "expo.out", stagger: 0.09, scrollTrigger: { trigger: el, start: "top 88%", once: true } },
+    );
   });
 
   return (
-    <span ref={ref} className={className}>
-      {fmt(value)}
+    <span ref={ref} className={className} aria-label={text}>
+      {[...text].map((c, i) => (
+        <span key={i} data-ch aria-hidden className="inline-block">
+          {c}
+        </span>
+      ))}
     </span>
   );
 }
